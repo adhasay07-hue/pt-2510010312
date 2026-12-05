@@ -53,7 +53,7 @@ int main() {
     return 0;
 }
 
-// --- FUNGSI STUB (Akan diisi detailnya di Tahap berikutnya) ---
+// --- IMPLEMENTASI FUNGSI (Gantikan stub lama dengan ini) ---
 
 int bacaBulat(string label, int bawah, int atas) {
     int nilai;
@@ -72,11 +72,36 @@ int bacaBulat(string label, int bawah, int atas) {
 }
 
 void catatBayar(string nama[], bool sudah_bayar[], string tanggal[], int jumlah) {
-    cout << "[Stub] Fungsi catatBayar belum diimplementasikan.\n";
+    cout << "\n--- DAFTAR SISWA ---\n";
+    for (int i = 0; i < jumlah; i++) {
+        cout << i + 1 << ". " << nama[i] << " - Status: " << (sudah_bayar[i] ? "Lunas (" + tanggal[i] + ")" : "Belum Bayar") << endl;
+    }
+
+    int no = bacaBulat("Pilih nomor siswa yang ingin dicatat bayar (1-" + to_string(jumlah) + "): ", 1, jumlah);
+    int idx = no - 1;
+
+    if (sudah_bayar[idx]) {
+        cout << "Siswa atas nama " << nama[idx] << " sudah lunas sebelumnya!\n";
+    } else {
+        cout << "Masukkan tanggal bayar (contoh: 05/12): ";
+        cin >> tanggal[idx];
+        sudah_bayar[idx] = true;
+        cout << "Pembayaran untuk " << nama[idx] << " berhasil dicatat!\n";
+    }
 }
 
 void tampilkanBelumBayar(const string nama[], const bool sudah_bayar[], int jumlah) {
-    cout << "[Stub] Fungsi tampilkanBelumBayar belum diimplementasikan.\n";
+    cout << "\n--- DAFTAR SISWA BELUM BAYAR ---\n";
+    int count = 0;
+    for (int i = 0; i < jumlah; i++) {
+        if (!sudah_bayar[i]) {
+            cout << "- " << nama[i] << endl;
+            count++;
+        }
+    }
+    if (count == 0) {
+        cout << "Hebat! Semua siswa sudah melunasi iuran kas.\n";
+    }
 }
 
 int hitungTotalKas(const bool sudah_bayar[], int jumlah) {
