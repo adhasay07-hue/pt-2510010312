@@ -4,29 +4,22 @@
 
 using namespace std;
 
-const int MAKS = 100;                        // daya tampung larik
-
-// Tarif per kg
+const int MAKS = 100;                       
 const double TARIF_REGULER = 7000.0;
 const double TARIF_EKSPRES = 12000.0;
-
-// Struct sesuai tema Laundry Kiloan
 struct Cucian {
     string nomorNota;
     string namaPelanggan;
     double berat;
-    string jenisLayanan; // "Reguler" atau "Ekspres"
+    string jenisLayanan;
     double totalBiaya;
-    string status;       // "Proses" atau "Diambil"
+    string status;
 };
-
-// Pembantu umum untuk validasi input
 int bacaBulat(string label, int bawah, int atas);
 double bacaDesimalPositif(string label, double batasAtas);
 string bacaTeksWajib(string label);
 double hitungBiaya(double berat, string jenisLayanan);
 
-// Fungsi fitur inti (4 menu utama)
 void terimaCucian(Cucian daftar[], int& jumlah);
 void ubahStatus(Cucian daftar[], int jumlah);
 void tampilkanBelumDiambil(const Cucian daftar[], int jumlah);
@@ -72,8 +65,6 @@ int main() {
 
     return 0;
 }
-
-// ---------- Fungsi Pembantu & Validasi ----------
 
 int bacaBulat(string label, int bawah, int atas) {
     int nilai = 0;
@@ -121,8 +112,6 @@ double hitungBiaya(double berat, string jenisLayanan) {
     }
     return berat * TARIF_REGULER;
 }
-
-// ---------- Fungsi Fitur Inti ----------
 
 void terimaCucian(Cucian daftar[], int& jumlah) {
     if (jumlah >= MAKS) {
